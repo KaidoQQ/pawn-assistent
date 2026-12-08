@@ -1,0 +1,24 @@
+##Local GitHub workflows/settings
+
+.github/
+
+##Hugging Face download cache inside weights
+
+weights/.cache/
+.cache/
+
+##Python cache & virtual environments
+
+pycache/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+##OS & IDE files
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

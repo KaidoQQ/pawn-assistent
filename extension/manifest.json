@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Pawn Browser Assistant — тренировка с ботами",
+  "version": "1.2.0",
+  "description": "Локальные подсказки Pawn для Chess.com и Lichess.",
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/play/online*",
+        "https://www.chess.com/ru/play/online*",
+        "https://www.chess.com/game/*",
+        "https://www.chess.com/ru/game/*",
+        "https://www.chess.com/play/computer*",
+        "https://www.chess.com/ru/play/computer*",
+        "https://lichess.org/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.chess.com/play/online*",
+        "https://www.chess.com/ru/play/online*",
+        "https://www.chess.com/game/*",
+        "https://www.chess.com/ru/game/*",
+        "https://www.chess.com/play/computer*",
+        "https://www.chess.com/ru/play/computer*",
+        "https://lichess.org/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
